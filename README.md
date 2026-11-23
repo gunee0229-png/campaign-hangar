@@ -5,7 +5,7 @@
 
 ## 다운로드와 설치
 
-1. [최신 버전 다운로드](https://github.com/gunee0229-png/campaign-hangar/releases/latest)에서 `CampaignHangar-Setup-0.2.5.4.exe`를 받습니다.
+1. [최신 정식판 다운로드](https://github.com/gunee0229-png/campaign-hangar/releases/latest)에서 해당 최신 릴리스의 설치 EXE(`CampaignHangar-Setup-...exe`)를 받습니다. [커캠 격납고 설치 가이드](https://sc2-campaign-archive.ddaheuk.workers.dev/guide.html)에서도 최신 정식판을 확인할 수 있습니다.
 2. 실행 중인 격납고를 닫고 설치 파일을 실행합니다. **설치 폴더**에서 기본 경로를 사용하거나 **찾아보기**로 다른 로컬 드라이브·상위 폴더를 선택할 수 있습니다. 선택한 위치에 `CampaignHangar` 폴더가 자동 생성됩니다. 사용자 폴더의 기본 경로는 관리자 권한이 필요하지 않습니다.
 3. 시작 메뉴의 **커캠 격납고**를 실행합니다.
 4. 처음 실행할 때 **설정 → 게임 경로 선택**에서 `StarCraft II.exe`가 있는 폴더를 지정합니다.
