@@ -1,0 +1,49 @@
+name: Campaign Hangar Windows build
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ReleaseSource/**'
+      - 'Launcher/bin/assets/**'
+      - 'Launcher/ui-hub/assets/**'
+      - '.github/workflows/windows-build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build Windows x64 release
+        shell: cmd
+        run: call ReleaseSource\build.cmd
+      - name: Verify and collect application binaries
+        shell: powershell
+        run: |
+          $dir = (Resolve-Path 'ReleaseSource\bin-release').Path
+          $app = [Reflection.Assembly]::LoadFrom("$dir\CampaignHangar.exe")
+          $files = $app.GetType('CampaignHangar.AppUpdate').GetField('Files').GetValue($null)
+          if (!$files.Count) { throw 'Missing application manifest' }
+          foreach ($file in $files) {
+            if (!(Test-Path -LiteralPath (Join-Path $dir $file) -PathType Leaf)) { throw "Missing: $file" }
+          }
+          $version = $app.GetName().Version.ToString()
+          Write-Host "Verified $($files.Count) application files for $version"
+          New-Item -ItemType Directory -Path unsigned | Out-Null
+          foreach ($name in 'CampaignHangar.exe','CampaignHangarSetup.exe','CampaignHangarUpdater.exe') {
+            $path = Join-Path $dir $name
+            if ([Diagnostics.FileVersionInfo]::GetVersionInfo($path).FileVersion -ne $version) { throw "Version mismatch: $name" }
+            Copy-Item -LiteralPath $path -Destination unsigned
+            Get-FileHash -LiteralPath $path | Format-List
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unsigned-windows-x64
+          path: unsigned/*.exe
+          if-no-files-found: error
+          retention-days: 7
