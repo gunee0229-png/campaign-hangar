@@ -3,6 +3,18 @@
 스타크래프트 II 커스텀 캠페인을 찾아 설치하고, 적용·복원하며 관리하는 Windows 앱입니다.
 공식 SC2 Custom Campaign Manager가 아닌 **SC2CCM 기반 비공식 파생 프로젝트**입니다.
 
+## 1.1.2.0 후보판 소스
+
+최신 앱 소스는 [ReleaseSource](ReleaseSource)에 있습니다. 아래 기존 소스 빌드 안내는 이전 버전용입니다. Windows x64에서 .NET Framework 4.8과 Windows PowerShell을 사용해 저장소 루트에서 `ReleaseSource\build.cmd`를 실행하세요. 결과는 `ReleaseSource\bin-release`에 생성됩니다. 기존 출력물을 보존하려면 새 출력 폴더 경로를 첫 번째 인수로 지정하세요. 앱, 시작 도구, 업데이터를 빌드하며 배포용 서명 키는 포함하지 않습니다.
+
+직접 작성한 코드에는 [MIT 라이선스](LICENSE)를 적용합니다. 원작과 외부 라이브러리의 권리 및 고지는 [별도 안내](ReleaseSource/THIRD-PARTY-NOTICES.txt)를 따릅니다. 게임, 캠페인, 이미지와 기타 제3자 자료에는 이 MIT 라이선스를 적용하지 않습니다.
+
+## Code signing policy
+
+현재 Windows 코드 서명이 적용되지 않았습니다. SignPath Foundation의 심사나 승인이 완료된 상태가 아닙니다. 업데이트 정보의 전자서명은 Windows 실행 파일 서명과 다릅니다.
+
+**보안 안내:** 1.1.1 설치기와 ZIP에서 Defender 탐지가 확인됐습니다. 원인 확인 전에는 해당 파일을 설치하거나 차단을 해제하지 마세요. 1.1.2.0은 소스 공개 단계이며 정식 배포판이 아닙니다.
+
 ## 다운로드와 설치
 
 1. [최신 정식판 다운로드](https://github.com/gunee0229-png/campaign-hangar/releases/latest)에서 해당 최신 릴리스의 설치 EXE(`CampaignHangar-Setup-...exe`)를 받습니다. [커캠 격납고 설치 가이드](https://sc2-campaign-archive.ddaheuk.workers.dev/guide.html)에서도 최신 정식판을 확인할 수 있습니다.
